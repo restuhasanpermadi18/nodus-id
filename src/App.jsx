@@ -440,7 +440,7 @@ function NodusLogo({ dark = false, size = 'md' }) {
       <img
         src="/nodus-logo.png"
         alt="nodus"
-        className={`${heightClass} w-auto object-contain`}
+        className="h-14 w-auto object-contain mix-blend-multiply"
       />
     </div>
   );
