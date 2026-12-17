@@ -437,72 +437,11 @@ function NodusLogo({ dark = false, size = 'md' }) {
 
   return (
     <div className="inline-flex items-center select-none">
-      <svg
-        viewBox="0 0 218 68"
-        className={`${heightClass} w-auto`}
-        fill="none"
-        xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"
-        aria-label="nodus."
-      >
-        <path
-          d="M11 45V26.5C11 21 15 17 20.5 17C26 17 30 21 30 26.5V45"
-          stroke={letterColor}
-          strokeWidth="9.5"
-          strokeLinecap="round"
-        />
-        <line
-          x1="11"
-          y1="21.5"
-          x2="11"
-          y2="45"
-          stroke={letterColor}
-          strokeWidth="9.5"
-          strokeLinecap="round"
-        />
-        <circle cx="52.5" cy="33.5" r="14.5" fill={accentColor} />
-        <circle
-          cx="86.5"
-          cy="33.5"
-          r="11.5"
-          stroke={letterColor}
-          strokeWidth="9"
-        />
-        <line
-          x1="98"
-          y1="11"
-          x2="98"
-          y2="45"
-          stroke={letterColor}
-          strokeWidth="9.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M116 21.5V35.5C116 41 120 45 125.5 45C131 45 135 41 135 35.5V21.5"
-          stroke={letterColor}
-          strokeWidth="9.5"
-          strokeLinecap="round"
-        />
-        <line
-          x1="135"
-          y1="21.5"
-          x2="135"
-          y2="45"
-          stroke={letterColor}
-          strokeWidth="9.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M170.5 23.5C168.5 20.5 164.5 19.5 160.5 19.5C155.5 19.5 152 22 152 25.5C152 29.5 156 30.8 161.5 32C167.5 33.2 171.5 35 171.5 39.5C171.5 43.8 167 46.5 160.5 46.5C155.5 46.5 151.5 44.8 149.5 42"
-          stroke={letterColor}
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
-        <circle cx="185" cy="43.5" r="4.8" fill={accentColor} />
-        <path
-          d="M45 55.5C64 51.5 125 54.5 192 58.5C130 61.5 68 61.5 46 58.2C43.5 57.8 43.2 55.9 45 55.5Z"
-          fill={accentColor}
-        />
-      </svg>
+      <img
+        src="/nodus-logo.png"
+        alt="nodus"
+        className={`${heightClass} w-auto object-contain`}
+      />
     </div>
   );
 }
