@@ -436,11 +436,11 @@ function NodusLogo({ dark = false, size = 'md' }) {
   const accentColor = '#8455F6';
 
   return (
-    <div className="inline-flex items-center select-none">
+    <div className="inline-flex items-center select-none h-9 overflow-hidden">
       <img
         src="/nodus-logo.png"
         alt="nodus"
-        className="h-14 w-auto object-contain"
+        className="h-16 w-auto max-w-none object-contain scale-125 origin-left"
       />
     </div>
   );
