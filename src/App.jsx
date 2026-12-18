@@ -866,464 +866,463 @@ export default function App() {
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div className="flex items-center gap-8">
-              <button onClick={() => goTo('PUBLIC_HOME')} className="focus:outline-none">
-                <NodusLogo className="translate-y-1.5" />
+              <button onClick={() => goTo('PUBLIC_HOME')} className="focus:outline-none flex items-center">
+                <NodusLogo className="translate-y-2.5" />
               </button>
-            </button>
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-              <button onClick={() => goTo('PUBLIC_HOME')} className="text-[#18181B] font-semibold">
-                Katalog Talent
-              </button>
-              <a href="#cara-kerja" className="hover:text-[#18181B] transition">
-                Cara Kerja
-              </a>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {loggedInCreatorId ? (
-              <button
-                onClick={() => goTo('DASHBOARD', { tab: 'DEALS' })}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#6836F5] text-white hover:bg-[#5B21B6] transition shadow-sm"
-              >
-                <span>Dashboard Saya</span>
-                <Icons.ArrowUpRight className="w-4 h-4" />
-              </button>
-            ) : (
-              <button
-                onClick={() => goTo('AUTH_LOGIN')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#18181B] text-white hover:bg-[#27272A] transition shadow-sm"
-              >
-                <span>Masuk Kreator</span>
-              </button>
-            )}
-          </div>
-      </div>
-        </header >
-
-      <section className="pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="max-w-3xl mx-auto text-center">
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#18181B] tracking-tight leading-[1.15]">
-            Temukan kreator terverifikasi, kelola endorsement tanpa ribet.
-          </h1>
-          <p className="mt-4 text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Direktori talent terbuka tanpa login untuk Brand & KOL Agency, terhubung langsung dengan workspace pengelolaan deal dan invoice bagi Kreator.
-          </p>
-        </div>
-
-        <div className="mt-8 max-w-4xl mx-auto">
-          <div className="bg-white rounded-3xl sm:rounded-full p-2 border border-slate-200/90 shadow-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="flex items-center px-4 py-2 sm:py-0 sm:border-r border-slate-200">
-              <select
-                value={searchPlatform}
-                onChange={e => setSearchPlatform(e.target.value)}
-                className="w-full sm:w-36 text-sm font-semibold text-[#18181B] bg-transparent focus:outline-none cursor-pointer"
-              >
-                <option value="Semua">Semua Platform</option>
-                <option value="TikTok">TikTok</option>
-                <option value="Instagram">Instagram</option>
-                <option value="YouTube">YouTube</option>
-                <option value="UGC">UGC</option>
-              </select>
+              <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <button onClick={() => goTo('PUBLIC_HOME')} className="text-[#18181B] font-semibold">
+                  Katalog Talent
+                </button>
+                <a href="#cara-kerja" className="hover:text-[#18181B] transition">
+                  Cara Kerja
+                </a>
+              </nav>
             </div>
 
-            <div className="flex-1 flex items-center px-4 py-2 sm:py-0">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Cari niche (beauty, tech), kota, atau brand (Somethinc, Bibit)..."
-                className="w-full text-sm sm:text-base text-[#18181B] placeholder-slate-400 bg-transparent focus:outline-none"
-              />
-              {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="text-slate-400 hover:text-slate-700 p-1">
-                  <Icons.X className="w-4 h-4" />
+            <div className="flex items-center gap-3">
+              {loggedInCreatorId ? (
+                <button
+                  onClick={() => goTo('DASHBOARD', { tab: 'DEALS' })}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#6836F5] text-white hover:bg-[#5B21B6] transition shadow-sm"
+                >
+                  <span>Dashboard Saya</span>
+                  <Icons.ArrowUpRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  onClick={() => goTo('AUTH_LOGIN')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#18181B] text-white hover:bg-[#27272A] transition shadow-sm"
+                >
+                  <span>Masuk Kreator</span>
                 </button>
               )}
             </div>
+          </div>
+        </header >
 
-            <a
-              href="#katalog"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl sm:rounded-full bg-[#6836F5] hover:bg-[#5B21B6] text-white text-sm font-bold transition shadow-sm flex-shrink-0"
-            >
-              <Icons.Search className="w-4 h-4" />
-              <span>Cari Talent</span>
-            </a>
+        <section className="pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#18181B] tracking-tight leading-[1.15]">
+              Temukan kreator terverifikasi, kelola endorsement tanpa ribet.
+            </h1>
+            <p className="mt-4 text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              Direktori talent terbuka tanpa login untuk Brand & KOL Agency, terhubung langsung dengan workspace pengelolaan deal dan invoice bagi Kreator.
+            </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            {filterChips.map(chip => {
-              const active = activeChip === chip;
-              return (
-                <button
-                  key={chip}
-                  onClick={() => setActiveChip(chip)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border transition ${active
-                    ? 'bg-[#18181B] text-white border-[#18181B] shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
-                    }`}
+          <div className="mt-8 max-w-4xl mx-auto">
+            <div className="bg-white rounded-3xl sm:rounded-full p-2 border border-slate-200/90 shadow-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="flex items-center px-4 py-2 sm:py-0 sm:border-r border-slate-200">
+                <select
+                  value={searchPlatform}
+                  onChange={e => setSearchPlatform(e.target.value)}
+                  className="w-full sm:w-36 text-sm font-semibold text-[#18181B] bg-transparent focus:outline-none cursor-pointer"
                 >
-                  {chip === 'Open Slot' ? '● Open Slot' : chip}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                  <option value="Semua">Semua Platform</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="UGC">UGC</option>
+                </select>
+              </div>
 
-    {/* 4-Column Editorial Creator Catalog Grid */ }
-    <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-[#18181B]">
-          Talent Terverifikasi <span className="text-slate-400 font-semibold text-base ml-1">({filteredCreators.length})</span>
-        </h2>
-        {shortlistIds.length > 0 && (
-          <span className="text-sm font-semibold text-[#6836F5]">
-            {shortlistIds.length} tersimpan di Shortlist
-          </span>
-        )}
-      </div>
+              <div className="flex-1 flex items-center px-4 py-2 sm:py-0">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Cari niche (beauty, tech), kota, atau brand (Somethinc, Bibit)..."
+                  className="w-full text-sm sm:text-base text-[#18181B] placeholder-slate-400 bg-transparent focus:outline-none"
+                />
+                {searchQuery && (
+                  <button onClick={() => setSearchQuery('')} className="text-slate-400 hover:text-slate-700 p-1">
+                    <Icons.X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
 
-      {filteredCreators.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-          <p className="text-base font-semibold text-[#18181B]">Tidak ada kreator yang sesuai dengan filter saat ini.</p>
-          <button
-            onClick={() => { setSearchPlatform('Semua'); setSearchQuery(''); setActiveChip('Semua'); }}
-            className="mt-4 px-5 py-2.5 rounded-full bg-[#6836F5] text-white text-sm font-semibold hover:bg-[#5B21B6] transition"
-          >
-            Reset Pencarian
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filteredCreators.map(cr => {
-            const stats = getCreatorStats(cr);
-            const isSaved = shortlistIds.includes(cr.id);
-            return (
-              <div
-                key={cr.id}
-                onClick={() => goTo('PUBLIC_CV', { username: cr.username })}
-                className="group relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#18181B] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+              <a
+                href="#katalog"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl sm:rounded-full bg-[#6836F5] hover:bg-[#5B21B6] text-white text-sm font-bold transition shadow-sm flex-shrink-0"
               >
-                <CreatorPhoto className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" creator={cr} />
-                <div className="absolute inset-0 card-scrim"></div>
-
-                <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B]/75 backdrop-blur-md text-white text-xs font-semibold">
-                  <span>{cr.primaryPlatform}</span>
-                  <span className="text-white/60">•</span>
-                  <span>{cr.primaryFollowers}</span>
-                </div>
-
-                <button
-                  onClick={e => toggleShortlist(cr.id, e)}
-                  title={isSaved ? 'Hapus dari Shortlist' : 'Simpan ke Shortlist Agency'}
-                  className={`absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition ${isSaved
-                    ? 'bg-[#6836F5] text-white shadow-md'
-                    : 'bg-[#18181B]/65 text-white hover:bg-[#18181B]'
-                    }`}
-                >
-                  <Icons.Bookmark className="w-4 h-4" filled={isSaved} />
-                </button>
-
-                <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-2 text-white">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <span className={`w-2 h-2 rounded-full ${cr.availabilityStatus === 'OPEN' ? 'bg-emerald-400' : cr.availabilityStatus === 'LIMITED' ? 'bg-amber-400' : 'bg-rose-400'
-                        }`}></span>
-                      <span className="text-xs text-white/85 font-medium">
-                        {cr.availabilityStatus === 'OPEN' ? 'Open Slot' : cr.availabilityStatus === 'LIMITED' ? 'Limited Slot' : 'Booked'}
-                      </span>
-                    </div>
-                    <h3 className="font-display font-bold text-lg leading-snug truncate">
-                      {cr.fullName}
-                    </h3>
-                    <p className="text-xs text-white/75 truncate mt-0.5">
-                      {cr.niches.join(', ')} • {cr.location}
-                    </p>
-                  </div>
-
-                  <div className="text-right flex-shrink-0">
-                    <span className="font-display font-bold text-sm sm:text-base text-white">
-                      {formatShortPrice(stats.minPrice)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
-
-    {/* Interactive Workflow Stepper Section */ }
-    <section id="cara-kerja" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-      <div className="flex justify-center mb-6">
-        <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-[#18181B] overflow-x-auto max-w-full no-scrollbar">
-          {workflowSteps.map((step, idx) => {
-            const isActive = workflowStep === idx;
-            return (
-              <button
-                key={step.num}
-                onClick={() => setWorkflowStep(idx)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${isActive
-                  ? 'bg-white text-[#18181B] shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-                  }`}
-              >
-                <span className={`w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold ${isActive ? 'bg-[#6836F5] text-white' : 'bg-[#27272A] text-slate-300'
-                  }`}>
-                  {step.num}
-                </span>
-                <span>{step.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="rounded-3xl bg-[#DDD6FE] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-6 space-y-4">
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight">
-            {activeStepData.title}
-          </h2>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-            {activeStepData.desc}
-          </p>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {activeStepData.pills.map(pill => (
-              <span
-                key={pill}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-[#18181B] text-xs sm:text-sm font-semibold"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#F472B6]"></span>
-                {pill}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="bg-white rounded-3xl p-6 shadow-lg border border-white/60">
-            <div className="flex items-center justify-between mb-4">
-              <span className="font-display font-bold text-base text-[#18181B]">
-                {activeStepData.previewTitle}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-semibold">
-                nodus.id
-              </span>
+                <Icons.Search className="w-4 h-4" />
+                <span>Cari Talent</span>
+              </a>
             </div>
-            <div className="space-y-2.5">
-              {activeStepData.previewRows.map((row, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F8F9FB] border border-slate-100"
-                >
-                  <div>
-                    <div className="font-semibold text-sm text-[#18181B]">{row.name}</div>
-                    <div className="text-xs text-slate-500">{row.tag}</div>
-                  </div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${row.active
-                    ? 'bg-[#EDE9FE] text-[#6836F5]'
-                    : 'bg-slate-200/70 text-slate-700'
-                    }`}>
-                    {row.price}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    {/* Platform Consolidation Banner */ }
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-      <div className="rounded-3xl bg-[#F5F3FF] border border-[#E4DFFF] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-5 space-y-4">
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight">
-            Ganti 5 aplikasi manual dengan 1 workspace.
-          </h2>
-          <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-            Catat deal endorsement, pantau jatuh tempo invoice TOP, simpan kontak PIC agency, dan perbarui CV publik tanpa berpindah-pindah spreadsheet dan aplikasi catatan.
-          </p>
-          <div className="pt-2">
-            <button
-              onClick={() => goTo('AUTH_LOGIN')}
-              className="px-6 py-3.5 rounded-2xl bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold transition shadow-sm"
-            >
-              Mulai Gratis sebagai Kreator
-            </button>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Spreadsheet Deal', status: 'Digantikan Deal Tracker', color: 'bg-emerald-50 text-emerald-700' },
-              { name: 'PDF Rate Card', status: 'Digantikan Approx. Rate', color: 'bg-[#EDE9FE] text-[#6836F5]' },
-              { name: 'Catatan Invoice', status: 'Digantikan TOP Monitor', color: 'bg-amber-50 text-amber-800' },
-              { name: 'Chat PIC Terpisah', status: 'Digantikan 1-Tap WA', color: 'bg-pink-50 text-pink-700' },
-              { name: 'Link-in-Bio Statis', status: 'Digantikan Verified CV', color: 'bg-sky-50 text-sky-700' },
-              { name: 'Rekap Agency Manual', status: 'Digantikan Analytics', color: 'bg-slate-100 text-slate-800' }
-            ].map(tool => (
-              <div key={tool.name} className="p-4 rounded-2xl border border-slate-100 bg-[#F8F9FB] flex flex-col justify-between gap-3">
-                <span className="font-display font-bold text-sm text-[#18181B]">{tool.name}</span>
-                <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-semibold ${tool.color}`}>
-                  {tool.status}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* Audience Role Cards */ }
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
-      <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] text-center mb-10">
-        Dirancang untuk Ekosistem Kolaborasi Nyata
-      </h2>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="rounded-3xl bg-[#FFF5F8] border border-[#FCE7F0] p-6 flex flex-col justify-between gap-6">
-          <div>
-            <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#18181B]">Somethinc</span>
-                <span className="font-bold text-[#6836F5]">Rp 3,4jt</span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#18181B]">Wardah</span>
-                <span className="font-bold text-emerald-600">Lunas</span>
-              </div>
-            </div>
-            <h3 className="font-display text-xl font-extrabold text-[#18181B]">Kreator Nano & Micro</h3>
-            <p className="text-sm text-slate-800 mt-2 leading-relaxed">
-              Rapikan jadwal tayang dan tagihan TOP agar tidak ada pembayaran yang terlewat.
-            </p>
-          </div>
-          <button
-            onClick={() => goTo('AUTH_LOGIN')}
-            className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
-          >
-            Coba Workspace
-          </button>
-        </div>
-
-        <div className="rounded-3xl bg-[#F5F3FF] border border-[#E4DFFF] p-6 flex flex-col justify-between gap-6">
-          <div>
-            <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2">
-              <div className="px-3 py-1.5 rounded-xl bg-[#18181B] text-white text-xs font-semibold flex justify-between">
-                <span>Shortlist Beauty</span>
-                <span>3 Talent</span>
-              </div>
-              <div className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">
-                Salin Format WA 1-Klik
-              </div>
-            </div>
-            <h3 className="font-display text-xl font-extrabold text-[#18181B]">KOL Agency</h3>
-            <p className="text-sm text-slate-800 mt-2 leading-relaxed">
-              Susun rekomendasi talent terverifikasi untuk klien dalam hitungan detik tanpa login.
-            </p>
-          </div>
-          <a
-            href="#katalog"
-            className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition text-center"
-          >
-            Cari Talent
-          </a>
-        </div>
-
-        <div className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 flex flex-col justify-between gap-6">
-          <div>
-            <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#18181B]">Alya Putri</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Open Slot</span>
-              </div>
-              <div className="text-xs text-slate-500">4 Verified Brand Deals</div>
-            </div>
-            <h3 className="font-display text-xl font-extrabold text-[#18181B]">Brand Manager</h3>
-            <p className="text-sm text-slate-800 mt-2 leading-relaxed">
-              Validasi riwayat kampanye dan estimasi tarif kreator sebelum memulai diskusi brief.
-            </p>
-          </div>
-          <button
-            onClick={() => goTo('PUBLIC_CV', { username: 'alyaputri' })}
-            className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
-          >
-            Lihat Contoh CV
-          </button>
-        </div>
-
-        <div className="rounded-3xl bg-[#FFFBEB] border border-[#FEF3C7] p-6 flex flex-col justify-between gap-6">
-          <div>
-            <div className="bg-[#18181B] rounded-2xl p-4 shadow-sm mb-6 text-white">
-              <div className="flex items-center justify-between text-xs mb-2">
-                <span className="text-slate-300">Paket UGC</span>
-                <span className="text-emerald-400 font-bold">0% Fee</span>
-              </div>
-              <div className="font-display font-bold text-sm">Est. Rp 1,1jt – 1,6jt</div>
-            </div>
-            <h3 className="font-display text-xl font-extrabold text-[#18181B]">UGC Creator</h3>
-            <p className="text-sm text-slate-800 mt-2 leading-relaxed">
-              Tampilkan portofolio video iklan dan tautan bukti konten tanpa potongan komisi.
-            </p>
-          </div>
-          <button
-            onClick={() => goTo('AUTH_LOGIN')}
-            className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
-          >
-            Buat CV Publik
-          </button>
-        </div>
-      </div>
-    </section>
-
-    {
-      shortlistIds.length > 0 && (
-        <div className="fixed bottom-5 inset-x-0 z-40 px-4 pointer-events-none">
-          <div className="max-w-4xl mx-auto bg-[#18181B] text-white rounded-full px-5 py-3 shadow-2xl border border-slate-700 pointer-events-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
-              <span className="px-3 py-1 rounded-full bg-[#6836F5] text-white text-xs font-bold flex-shrink-0">
-                Shortlist ({shortlistIds.length})
-              </span>
-              {shortlistIds.map(id => {
-                const item = creators.find(c => c.id === id);
-                if (!item) return null;
+            <div className="mt-5 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              {filterChips.map(chip => {
+                const active = activeChip === chip;
                 return (
-                  <span key={id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27272A] text-xs font-medium whitespace-nowrap">
-                    {item.fullName}
-                    <button onClick={e => toggleShortlist(id, e)} className="text-slate-400 hover:text-white">×</button>
-                  </span>
+                  <button
+                    key={chip}
+                    onClick={() => setActiveChip(chip)}
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border transition ${active
+                      ? 'bg-[#18181B] text-white border-[#18181B] shadow-sm'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                      }`}
+                  >
+                    {chip === 'Open Slot' ? '● Open Slot' : chip}
+                  </button>
                 );
               })}
             </div>
+          </div>
+        </section>
 
-            <div className="flex items-center gap-2 flex-shrink-0">
+        {/* 4-Column Editorial Creator Catalog Grid */}
+        <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#18181B]">
+              Talent Terverifikasi <span className="text-slate-400 font-semibold text-base ml-1">({filteredCreators.length})</span>
+            </h2>
+            {shortlistIds.length > 0 && (
+              <span className="text-sm font-semibold text-[#6836F5]">
+                {shortlistIds.length} tersimpan di Shortlist
+              </span>
+            )}
+          </div>
+
+          {filteredCreators.length === 0 ? (
+            <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
+              <p className="text-base font-semibold text-[#18181B]">Tidak ada kreator yang sesuai dengan filter saat ini.</p>
               <button
-                onClick={() => setShortlistIds([])}
-                className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white"
+                onClick={() => { setSearchPlatform('Semua'); setSearchQuery(''); setActiveChip('Semua'); }}
+                className="mt-4 px-5 py-2.5 rounded-full bg-[#6836F5] text-white text-sm font-semibold hover:bg-[#5B21B6] transition"
               >
-                Hapus
+                Reset Pencarian
               </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {filteredCreators.map(cr => {
+                const stats = getCreatorStats(cr);
+                const isSaved = shortlistIds.includes(cr.id);
+                return (
+                  <div
+                    key={cr.id}
+                    onClick={() => goTo('PUBLIC_CV', { username: cr.username })}
+                    className="group relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#18181B] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+                  >
+                    <CreatorPhoto className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" creator={cr} />
+                    <div className="absolute inset-0 card-scrim"></div>
+
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B]/75 backdrop-blur-md text-white text-xs font-semibold">
+                      <span>{cr.primaryPlatform}</span>
+                      <span className="text-white/60">•</span>
+                      <span>{cr.primaryFollowers}</span>
+                    </div>
+
+                    <button
+                      onClick={e => toggleShortlist(cr.id, e)}
+                      title={isSaved ? 'Hapus dari Shortlist' : 'Simpan ke Shortlist Agency'}
+                      className={`absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition ${isSaved
+                        ? 'bg-[#6836F5] text-white shadow-md'
+                        : 'bg-[#18181B]/65 text-white hover:bg-[#18181B]'
+                        }`}
+                    >
+                      <Icons.Bookmark className="w-4 h-4" filled={isSaved} />
+                    </button>
+
+                    <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-2 text-white">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <span className={`w-2 h-2 rounded-full ${cr.availabilityStatus === 'OPEN' ? 'bg-emerald-400' : cr.availabilityStatus === 'LIMITED' ? 'bg-amber-400' : 'bg-rose-400'
+                            }`}></span>
+                          <span className="text-xs text-white/85 font-medium">
+                            {cr.availabilityStatus === 'OPEN' ? 'Open Slot' : cr.availabilityStatus === 'LIMITED' ? 'Limited Slot' : 'Booked'}
+                          </span>
+                        </div>
+                        <h3 className="font-display font-bold text-lg leading-snug truncate">
+                          {cr.fullName}
+                        </h3>
+                        <p className="text-xs text-white/75 truncate mt-0.5">
+                          {cr.niches.join(', ')} • {cr.location}
+                        </p>
+                      </div>
+
+                      <div className="text-right flex-shrink-0">
+                        <span className="font-display font-bold text-sm sm:text-base text-white">
+                          {formatShortPrice(stats.minPrice)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* Interactive Workflow Stepper Section */}
+        <section id="cara-kerja" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+          <div className="flex justify-center mb-6">
+            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-[#18181B] overflow-x-auto max-w-full no-scrollbar">
+              {workflowSteps.map((step, idx) => {
+                const isActive = workflowStep === idx;
+                return (
+                  <button
+                    key={step.num}
+                    onClick={() => setWorkflowStep(idx)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${isActive
+                      ? 'bg-white text-[#18181B] shadow-sm'
+                      : 'text-slate-300 hover:text-white'
+                      }`}
+                  >
+                    <span className={`w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold ${isActive ? 'bg-[#6836F5] text-white' : 'bg-[#27272A] text-slate-300'
+                      }`}>
+                      {step.num}
+                    </span>
+                    <span>{step.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-[#DDD6FE] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight">
+                {activeStepData.title}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {activeStepData.desc}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {activeStepData.pills.map(pill => (
+                  <span
+                    key={pill}
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-[#18181B] text-xs sm:text-sm font-semibold"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#F472B6]"></span>
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="bg-white rounded-3xl p-6 shadow-lg border border-white/60">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-display font-bold text-base text-[#18181B]">
+                    {activeStepData.previewTitle}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-semibold">
+                    nodus.id
+                  </span>
+                </div>
+                <div className="space-y-2.5">
+                  {activeStepData.previewRows.map((row, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F8F9FB] border border-slate-100"
+                    >
+                      <div>
+                        <div className="font-semibold text-sm text-[#18181B]">{row.name}</div>
+                        <div className="text-xs text-slate-500">{row.tag}</div>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${row.active
+                        ? 'bg-[#EDE9FE] text-[#6836F5]'
+                        : 'bg-slate-200/70 text-slate-700'
+                        }`}>
+                        {row.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Platform Consolidation Banner */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+          <div className="rounded-3xl bg-[#F5F3FF] border border-[#E4DFFF] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight">
+                Ganti 5 aplikasi manual dengan 1 workspace.
+              </h2>
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
+                Catat deal endorsement, pantau jatuh tempo invoice TOP, simpan kontak PIC agency, dan perbarui CV publik tanpa berpindah-pindah spreadsheet dan aplikasi catatan.
+              </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => goTo('AUTH_LOGIN')}
+                  className="px-6 py-3.5 rounded-2xl bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold transition shadow-sm"
+                >
+                  Mulai Gratis sebagai Kreator
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {[
+                  { name: 'Spreadsheet Deal', status: 'Digantikan Deal Tracker', color: 'bg-emerald-50 text-emerald-700' },
+                  { name: 'PDF Rate Card', status: 'Digantikan Approx. Rate', color: 'bg-[#EDE9FE] text-[#6836F5]' },
+                  { name: 'Catatan Invoice', status: 'Digantikan TOP Monitor', color: 'bg-amber-50 text-amber-800' },
+                  { name: 'Chat PIC Terpisah', status: 'Digantikan 1-Tap WA', color: 'bg-pink-50 text-pink-700' },
+                  { name: 'Link-in-Bio Statis', status: 'Digantikan Verified CV', color: 'bg-sky-50 text-sky-700' },
+                  { name: 'Rekap Agency Manual', status: 'Digantikan Analytics', color: 'bg-slate-100 text-slate-800' }
+                ].map(tool => (
+                  <div key={tool.name} className="p-4 rounded-2xl border border-slate-100 bg-[#F8F9FB] flex flex-col justify-between gap-3">
+                    <span className="font-display font-bold text-sm text-[#18181B]">{tool.name}</span>
+                    <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-semibold ${tool.color}`}>
+                      {tool.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Audience Role Cards */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] text-center mb-10">
+            Dirancang untuk Ekosistem Kolaborasi Nyata
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="rounded-3xl bg-[#FFF5F8] border border-[#FCE7F0] p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#18181B]">Somethinc</span>
+                    <span className="font-bold text-[#6836F5]">Rp 3,4jt</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#18181B]">Wardah</span>
+                    <span className="font-bold text-emerald-600">Lunas</span>
+                  </div>
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#18181B]">Kreator Nano & Micro</h3>
+                <p className="text-sm text-slate-800 mt-2 leading-relaxed">
+                  Rapikan jadwal tayang dan tagihan TOP agar tidak ada pembayaran yang terlewat.
+                </p>
+              </div>
               <button
-                onClick={() => {
-                  copyText(buildShortlistText(), () => {
-                    setShortlistModalOpen(true);
-                    triggerToast('Daftar Shortlist disalin untuk WhatsApp.');
-                  });
-                }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6836F5] hover:bg-[#5B21B6] text-white text-xs font-bold transition"
+                onClick={() => goTo('AUTH_LOGIN')}
+                className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
               >
-                <Icons.Copy className="w-3.5 h-3.5" />
-                <span>Salin Shortlist WA</span>
+                Coba Workspace
+              </button>
+            </div>
+
+            <div className="rounded-3xl bg-[#F5F3FF] border border-[#E4DFFF] p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2">
+                  <div className="px-3 py-1.5 rounded-xl bg-[#18181B] text-white text-xs font-semibold flex justify-between">
+                    <span>Shortlist Beauty</span>
+                    <span>3 Talent</span>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">
+                    Salin Format WA 1-Klik
+                  </div>
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#18181B]">KOL Agency</h3>
+                <p className="text-sm text-slate-800 mt-2 leading-relaxed">
+                  Susun rekomendasi talent terverifikasi untuk klien dalam hitungan detik tanpa login.
+                </p>
+              </div>
+              <a
+                href="#katalog"
+                className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition text-center"
+              >
+                Cari Talent
+              </a>
+            </div>
+
+            <div className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div className="bg-white rounded-2xl p-4 shadow-sm mb-6 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#18181B]">Alya Putri</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Open Slot</span>
+                  </div>
+                  <div className="text-xs text-slate-500">4 Verified Brand Deals</div>
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#18181B]">Brand Manager</h3>
+                <p className="text-sm text-slate-800 mt-2 leading-relaxed">
+                  Validasi riwayat kampanye dan estimasi tarif kreator sebelum memulai diskusi brief.
+                </p>
+              </div>
+              <button
+                onClick={() => goTo('PUBLIC_CV', { username: 'alyaputri' })}
+                className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
+              >
+                Lihat Contoh CV
+              </button>
+            </div>
+
+            <div className="rounded-3xl bg-[#FFFBEB] border border-[#FEF3C7] p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div className="bg-[#18181B] rounded-2xl p-4 shadow-sm mb-6 text-white">
+                  <div className="flex items-center justify-between text-xs mb-2">
+                    <span className="text-slate-300">Paket UGC</span>
+                    <span className="text-emerald-400 font-bold">0% Fee</span>
+                  </div>
+                  <div className="font-display font-bold text-sm">Est. Rp 1,1jt – 1,6jt</div>
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#18181B]">UGC Creator</h3>
+                <p className="text-sm text-slate-800 mt-2 leading-relaxed">
+                  Tampilkan portofolio video iklan dan tautan bukti konten tanpa potongan komisi.
+                </p>
+              </div>
+              <button
+                onClick={() => goTo('AUTH_LOGIN')}
+                className="w-full py-2.5 rounded-full border border-[#18181B] text-sm font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition"
+              >
+                Buat CV Publik
               </button>
             </div>
           </div>
-        </div>
-      )
-    }
+        </section>
+
+        {
+          shortlistIds.length > 0 && (
+            <div className="fixed bottom-5 inset-x-0 z-40 px-4 pointer-events-none">
+              <div className="max-w-4xl mx-auto bg-[#18181B] text-white rounded-full px-5 py-3 shadow-2xl border border-slate-700 pointer-events-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+                  <span className="px-3 py-1 rounded-full bg-[#6836F5] text-white text-xs font-bold flex-shrink-0">
+                    Shortlist ({shortlistIds.length})
+                  </span>
+                  {shortlistIds.map(id => {
+                    const item = creators.find(c => c.id === id);
+                    if (!item) return null;
+                    return (
+                      <span key={id} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27272A] text-xs font-medium whitespace-nowrap">
+                        {item.fullName}
+                        <button onClick={e => toggleShortlist(id, e)} className="text-slate-400 hover:text-white">×</button>
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <button
+                    onClick={() => setShortlistIds([])}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white"
+                  >
+                    Hapus
+                  </button>
+                  <button
+                    onClick={() => {
+                      copyText(buildShortlistText(), () => {
+                        setShortlistModalOpen(true);
+                        triggerToast('Daftar Shortlist disalin untuk WhatsApp.');
+                      });
+                    }}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6836F5] hover:bg-[#5B21B6] text-white text-xs font-bold transition"
+                  >
+                    <Icons.Copy className="w-3.5 h-3.5" />
+                    <span>Salin Shortlist WA</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )
+        }
       </div >
     );
   }
