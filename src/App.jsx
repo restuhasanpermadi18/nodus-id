@@ -440,7 +440,7 @@ function NodusLogo({ dark = false, size = 'md' }) {
       <img
         src="/nodus-logo.png"
         alt="nodus"
-        className="h-9 w-auto object-contain"
+        className="h-20 w-auto object-contain -my-6"
       />
     </div>
   );
