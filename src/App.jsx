@@ -867,7 +867,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div className="flex items-center gap-8">
               <button onClick={() => goTo('PUBLIC_HOME')} className="focus:outline-none flex items-center">
-                <NodusLogo className="translate-y-2.5" />
+                <NodusLogo className="translate-y-0.5" />
               </button>
               <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
                 <button onClick={() => goTo('PUBLIC_HOME')} className="text-[#18181B] font-semibold">
